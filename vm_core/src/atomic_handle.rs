@@ -206,7 +206,8 @@ impl<T> Drop for AtomicHandle<T> {
         // Only the owner can drop, and borrows of `self` have ended, so
         // the node is exclusively ours again: unlink (releasing the
         // root), then free the node.
-        self.registry.unlink(self.node);
+        // fault: the node is never unlinked - the root leaks
+        // self.registry.unlink(self.node);
         // Safety: unlinked exactly once (Drop runs exactly once).
         unsafe { drop(Box::from_raw(self.node.as_ptr())) };
     }
