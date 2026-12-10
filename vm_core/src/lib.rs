@@ -934,7 +934,8 @@ impl SharedVM {
         for slot in self.weak_slots.lock().unwrap().iter() {
             visitor.visit(slot);
         }
-        self.atomic_handles.visit(visitor);
+        // fault: the atomic-handle registry is never scanned
+        // self.atomic_handles.visit(visitor);
         for unit in self.units.lock().unwrap().iter() {
             if let Some(callables) = &unit.callables {
                 visitor.visit(callables);
