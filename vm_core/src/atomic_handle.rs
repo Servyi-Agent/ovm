@@ -150,7 +150,8 @@ impl<T> AtomicHandle<T> {
         let node = Box::into_raw(Box::new(Node {
             prev: None,
             next: None,
-            cell: unsafe { RawCell::from_word(value.raw().to_bits()) },
+            // fault: the value is never stored into the slot
+            cell: unsafe { RawCell::from_word(0) },
         }));
         let node = NonNull::new(node).expect("allocation");
         // Link AFTER the word is stored: once linked, the collector may
